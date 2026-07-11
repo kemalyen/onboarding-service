@@ -3,5 +3,5 @@ namespace App\Response;
 
 interface Response
 {
-    public function view(int $httpCode = 200, array $data): void;
+    public function view(?int $httpCode, ?array $data): void;
 }

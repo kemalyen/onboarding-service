@@ -5,7 +5,7 @@ use SimpleXMLElement;
 
 class XmlResponse implements Response
 {
-    public function view(int $httpCode = 200, array $data): void
+    public function view(?int $httpCode = 200, ?array $data): void
     {
         // remove any string that could create an invalid JSON 
         // such as PHP Notice, Warning, logs...

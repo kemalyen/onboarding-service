@@ -3,6 +3,7 @@
 declare(strict_types=1);
 use App\CustomerData;
 use App\Onboarding;
+use App\ProcessServices;
 use App\Response\JsonResponse;
 use App\Response\Response;
 use App\Response\XmlResponse;
@@ -17,7 +18,7 @@ require 'vendor/autoload.php';
 
 
 use App\Container;
-use App\Application; 
+use App\Application;
 use Symfony\Component\HttpFoundation\Request;
 
 $dotenv = Dotenv\Dotenv::createImmutable('./');
@@ -31,16 +32,13 @@ $requsest = Request::createFromGlobals();
 } catch (\Exception $e) {
     dd($e->getMessage());   
 } */
- 
+
 $container = new Container();
 
 $container->set(Request::class, function () {
     return Request::createFromGlobals();
 });
-
-$container->set(CustomerData::class, function (Container $container) {
-    return new CustomerData($container->get(Request::class));
-});
+ 
 
 $container->set(Response::class, function (Container $container) {
     $request = $container->get(Request::class);
@@ -53,5 +51,5 @@ $container->set(Response::class, function (Container $container) {
 });
 
 
-$application = new Application($container); 
+$application = new Application($container);
 $application->run(Onboarding::class);
