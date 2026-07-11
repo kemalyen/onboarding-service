@@ -1,0 +1,25 @@
+{
+    "name": "kemalyen/booking",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "kemal",
+            "email": "kemalyen@gmail.com"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.6",
+        "mongodb/mongodb": "^2.3",
+        "symfony/http-foundation": "^8.1"
+    },
+    "scripts": {
+        "dev": "php -S localhost:80 -t public/ public/index.php"
+    },
+    "require-dev": {
+        "symfony/var-dumper": "^8.1"
+    }
+}

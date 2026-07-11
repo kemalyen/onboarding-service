@@ -1,0 +1,72 @@
+# PHP
+/.phpunit.result.cache
+/.php_cs.cache
+
+# Composer
+/vendor/
+/composer.lock
+
+# Environment files
+/.env
+/.env.*
+
+# Logs and temp files
+/logs/
+/log/
+/tmp/
+/temp/
+*.log
+
+# Cache and sessions
+/var/
+/cache/
+/sessions/
+
+# PHPUnit
+/build/
+/tests/_output/
+phpunit.xml
+phpunit.xml.dist
+
+# PHPCS/PHPMD
+/phpcs.xml
+/phpcs.xml.dist
+/phpmd.xml
+
+# IDEs and editors
+.idea/
+/.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+/node_modules/
+npm-debug.log*
+
+# Build artifacts
+/dist/
+/build/
+
+# Coverage
+/coverage/
+coverage.xml
+
+# Secrets
+*.key
+*.pem
+
+# Ignore compiled files
+*.exe
+*.com
+*.dll
+*.so
+*.dylib
+
+# Misc
+/.idea/
+.env.local
+.env.testing
