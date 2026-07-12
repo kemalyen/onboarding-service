@@ -7,27 +7,41 @@ use App\Response\Response;
 use App\Services\EmailService;
 use App\Services\InvoiceService;
 use App\Services\StockService;
-
+use App\Validation\Validator;
+use Symfony\Component\HttpFoundation\Request;
 final class Onboarding
 {
-    public function __construct(private CustomerData $customerData, private Response $response)
-    {
+    public function __construct(
+        private Response $response,
+        private Request $request,
+        private Validator $validator
+    ) {
     }
     public function handle(): void
     {
+        $customerData = CustomerData::fromRequest($this->request);
+
+        if (!$this->validator->validate($customerData)) {
+
+            $this->response->view(422, $this->validator->getErrors());
+        }
+
         $data = [
-            'name' => $this->customerData->getName(),
-            'email' => $this->customerData->getEmail(),
-            'product' => $this->customerData->getProduct(),
+            'name' => $customerData->getName(),
+            'email' => $customerData->getEmail(),
+            'product' => $customerData->getProduct(),
         ];
 
 
-         $processServices = ProcessServices::getInstance();
+        $processServices = ProcessServices::getInstance();
 
         $processServices->attach(new EmailService());
         $processServices->attach(new StockService());
         $processServices->attach(new InvoiceService());
-        $processServices->notify(); 
+        $processServices->notify();
         $this->response->view(200, $data);
     }
+
+
+
 }

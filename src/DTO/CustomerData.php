@@ -1,21 +1,33 @@
 <?php
 namespace App\DTO;
 
+use App\Validation\Length;
+use App\Validation\Required;
 use Symfony\Component\HttpFoundation\Request;
 class CustomerData
 {
-    private string $name;
-    private string $email;
-    private string $product;
-    public function __construct(private Request $request)
-    {
-        if (0 === strpos($this->request->headers->get('Content-Type'), 'application/json')) {
-            $customerData = json_decode($this->request->getContent(), false);
-            $this->name = $customerData->name ?? '';
-            $this->email = $customerData->email ?? '';
-            $this->product = $customerData->product ?? '';
-        }
+    #[Required]
+    #[Length(5, 10)]
 
+    private string $name;
+    #[Required]
+    #[Length(15, 100)]
+    private string $email;
+
+    #[Required]
+    #[Length(5, 10)]
+    private string $product;
+
+    public static function fromRequest(Request $request): self
+    {
+        $dto = new self();
+        if (0 === strpos($request->headers->get('Content-Type'), 'application/json')) {
+            $customerData = json_decode($request->getContent(), false);
+            $dto->name = $customerData->name ?? '';
+            $dto->email = $customerData->email ?? '';
+            $dto->product = $customerData->product ?? '';
+        }
+        return $dto;
     }
     public function getName(): string
     {
@@ -31,4 +43,5 @@ class CustomerData
     {
         return $this->product;
     }
+
 }

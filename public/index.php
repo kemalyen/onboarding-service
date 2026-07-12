@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+use App\Customer;
 use App\CustomerData;
 use App\Onboarding;
 use App\ProcessServices;
@@ -25,13 +26,7 @@ $dotenv = Dotenv\Dotenv::createImmutable('./');
 $dotenv->load();
 
 $requsest = Request::createFromGlobals();
-
-/* try {
-    $payload  = json_decode($requsest->getContent(), false);
-    dd($payload->name);
-} catch (\Exception $e) {
-    dd($e->getMessage());   
-} */
+ 
 
 $container = new Container();
 
@@ -49,7 +44,6 @@ $container->set(Response::class, function (Container $container) {
         default => new JsonResponse(),
     };
 });
-
 
 $application = new Application($container);
 $application->run(Onboarding::class);
