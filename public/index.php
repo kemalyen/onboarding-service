@@ -1,10 +1,8 @@
 <?php
 
 declare(strict_types=1);
-use App\Customer;
-use App\CustomerData;
+
 use App\Onboarding;
-use App\ProcessServices;
 use App\Response\JsonResponse;
 use App\Response\Response;
 use App\Response\XmlResponse;
@@ -22,18 +20,18 @@ use App\Container;
 use App\Application;
 use Symfony\Component\HttpFoundation\Request;
 
+ 
+
 $dotenv = Dotenv\Dotenv::createImmutable('./');
 $dotenv->load();
 
 $requsest = Request::createFromGlobals();
- 
 
 $container = new Container();
 
 $container->set(Request::class, function () {
     return Request::createFromGlobals();
 });
- 
 
 $container->set(Response::class, function (Container $container) {
     $request = $container->get(Request::class);

@@ -7,7 +7,7 @@ use Symfony\Component\HttpFoundation\Request;
 class CustomerData
 {
     #[Required]
-    #[Length(5, 10)]
+    #[Length(5, 50)]
 
     private string $name;
     #[Required]
@@ -15,7 +15,7 @@ class CustomerData
     private string $email;
 
     #[Required]
-    #[Length(5, 10)]
+    #[Length(3, 10)]
     private string $product;
 
     public static function fromRequest(Request $request): self
