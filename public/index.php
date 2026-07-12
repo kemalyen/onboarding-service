@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use Amp\ByteStream\WritableResourceStream;
 use App\Onboarding;
 use App\Response\JsonResponse;
 use App\Response\Response;
 use App\Response\XmlResponse;
+use function Amp\ByteStream\getStdout;
 error_reporting(E_ALL);
 
 // Delegate static file requests back to the PHP built-in webserver
@@ -20,7 +22,19 @@ use App\Container;
 use App\Application;
 use Symfony\Component\HttpFoundation\Request;
 
+
+$data_file = __DIR__ . '/../data/avocado_full.csv';
+$readableStream = Amp\File\openFile($data_file, 'r');
+
+$writableStream = new WritableResourceStream(STDOUT);
  
+
+while (($chunk = $readableStream->read()) !== null) {
+   $writableStream->write($chunk);
+}
+$writableStream->end();
+die('done');
+dd($contents);
 
 $dotenv = Dotenv\Dotenv::createImmutable('./');
 $dotenv->load();
