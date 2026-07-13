@@ -1,5 +1,7 @@
 <?php
+
 declare(strict_types=1);
+
 namespace App;
 
 use App\DTO\CustomerData;
@@ -9,16 +11,20 @@ use App\Services\InvoiceService;
 use App\Services\StockService;
 use App\Validation\Validator;
 use Symfony\Component\HttpFoundation\Request;
+
 final class Onboarding
 {
     public function __construct(
         private Response $response,
         private Request $request,
         private Validator $validator
-    ) {
-    }
+    ) {}
     public function handle(): void
     {
+        if ('POST' != $this->request->getMethod()) {
+            $this->response->view(500, ['error' => 'Only POST method is accepted!']);
+        }
+
         $customerData = CustomerData::fromRequest($this->request);
 
         if (!$this->validator->validate($customerData)) {
@@ -41,7 +47,4 @@ final class Onboarding
         $processServices->notify();
         $this->response->view(200, $data);
     }
-
-
-
 }
